@@ -1,0 +1,12 @@
+"area: ci":
+  - changed-files:
+      - any-glob-to-any-file: [".github/workflows/**", ".github/actions/**", "requirements-dev.txt"]
+"area: security":
+  - changed-files:
+      - any-glob-to-any-file: [".github/dependabot.yml", ".github/workflows/sbom.yml", "SECURITY.md"]
+"area: docs":
+  - changed-files:
+      - any-glob-to-any-file: ["**/*.md", "docs/**", "site/**"]
+"area: release":
+  - changed-files:
+      - any-glob-to-any-file: ["Dockerfile", ".github/workflows/release.yml", ".github/workflows/container.yml", ".github/release.yml"]
