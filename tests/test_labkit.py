@@ -1,6 +1,6 @@
 import unittest
 
-from labkit import bump, slugify
+from labkit import bump, slugify, truncate
 
 
 class SlugifyTests(unittest.TestCase):
@@ -12,6 +12,18 @@ class SlugifyTests(unittest.TestCase):
 
     def test_empty(self):
         self.assertEqual(slugify("!!!"), "")
+
+
+class TruncateTests(unittest.TestCase):
+    def test_short_text_untouched(self):
+        self.assertEqual(truncate("cat", 10), "cat")
+
+    def test_cut_with_ellipsis(self):
+        self.assertEqual(truncate("The Cat Philosopher's Path", 12), "The Cat Phi…")
+
+    def test_width_too_small(self):
+        with self.assertRaises(ValueError):
+            truncate("abc", 0)
 
 
 class BumpTests(unittest.TestCase):
