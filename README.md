@@ -1,5 +1,7 @@
 # GitHub Feature Lab
 
+![GitHub Feature Lab banner (stored with Git LFS)](assets/img/lab-banner.png)
+
 [![CI](https://github.com/c1t1zen1/github-feature-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/c1t1zen1/github-feature-lab/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/github/license/c1t1zen1/github-feature-lab)](LICENSE)
 
