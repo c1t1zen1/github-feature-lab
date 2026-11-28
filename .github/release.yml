@@ -1,0 +1,12 @@
+changelog:
+  exclude:
+    authors: ["dependabot"]
+  categories:
+    - title: "✨ Features"
+      labels: ["area: ci", "area: docs", "area: release"]
+    - title: "🔐 Security"
+      labels: ["area: security"]
+    - title: "🔁 Workflow"
+      labels: ["area: workflow"]
+    - title: "Other changes"
+      labels: ["*"]
