@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{SITE_TITLE}}</title>
+<meta name="description" content="A hands-on lab that exercises GitHub's platform features end to end.">
+<style>
+  :root { --bg:#ffffff; --fg:#1f2328; --muted:#59636e; --card:#f6f8fa; --line:#d1d9e0; --accent:#0969da; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0d1117; --fg:#e6edf3; --muted:#9198a1; --card:#151b23; --line:#30363d; --accent:#4493f8; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; background:var(--bg); color:var(--fg); }
+  main { max-width: 880px; margin: 0 auto; padding: 48px 16px 64px; }
+  h1 { font-size: 2.2rem; margin: 0 0 8px; }
+  p.lead { color: var(--muted); margin: 0 0 32px; font-size: 1.1rem; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .card h2 { font-size: 1rem; margin: 0 0 6px; }
+  .card p { margin: 0; color: var(--muted); font-size: .92rem; }
+  a { color: var(--accent); }
+  footer { margin-top: 40px; color: var(--muted); font-size: .85rem; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .85em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>{{SITE_TITLE}}</h1>
+  <p class="lead">Every card links to a real artifact on GitHub: a workflow run, PR, release, package or setting.</p>
+  <div class="grid">
+    <div class="card"><h2>⚙️ Actions</h2><p>Matrix, caching, job summaries, composite action, aggregator check. <a href="https://github.com/c1t1zen1/github-feature-lab/actions">Runs →</a></p></div>
+    <div class="card"><h2>🛡️ Rulesets</h2><p><code>main</code> accepts squash-merged PRs with green <code>ci-ok</code> only. No force pushes, no deletes.</p></div>
+    <div class="card"><h2>🤖 Auto-merge</h2><p>PRs merge themselves once the required checks pass. <a href="https://github.com/c1t1zen1/github-feature-lab/pull/14">#14 →</a></p></div>
+    <div class="card"><h2>💬 Code review</h2><p>Draft → ready → suggested change committed from the UI. <a href="https://github.com/c1t1zen1/github-feature-lab/pull/15">#15 →</a></p></div>
+    <div class="card"><h2>🔀 Merge conflicts</h2><p>Two branches, same lines, resolved by merging <code>main</code>. <a href="https://github.com/c1t1zen1/github-feature-lab/pull/17">#17 →</a></p></div>
+    <div class="card"><h2>🌐 Pages via Actions</h2><p>This page: built by a workflow and deployed through the <code>github-pages</code> environment.</p></div>
+    <div class="card"><h2>📦 Packages</h2><p>A container image of this site on <code>ghcr.io</code>. <a href="https://github.com/c1t1zen1/github-feature-lab/pkgs/container/github-feature-lab">Package →</a></p></div>
+    <div class="card"><h2>🏷️ Releases</h2><p>Tag-driven releases with generated notes and attached assets. <a href="https://github.com/c1t1zen1/github-feature-lab/releases">Releases →</a></p></div>
+    <div class="card"><h2>🔒 Security</h2><p>Dependabot, CodeQL, secret scanning with push protection, private vulnerability reporting.</p></div>
+  </div>
+  <footer>Built from <a href="https://github.com/c1t1zen1/github-feature-lab/commit/{{SHA}}"><code>{{SHORT_SHA}}</code></a> by workflow run <a href="{{RUN_URL}}">#{{RUN_NUMBER}}</a>.</footer>
+</main>
+</body>
+</html>
