@@ -1,0 +1,26 @@
+name: SBOM
+
+on:
+  schedule:
+    - cron: "23 7 * * 1"   # weekly, Monday 07:23 UTC
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Export SPDX SBOM from the dependency graph
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${GITHUB_REPOSITORY}/dependency-graph/sbom" --jq .sbom > sbom.spdx.json
+          jq -r '"\(.spdxVersion) · \(.packages | length) packages"' sbom.spdx.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sbom-spdx
+          path: sbom.spdx.json

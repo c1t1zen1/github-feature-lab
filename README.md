@@ -24,8 +24,9 @@ The tour is tracked in epic **#1**. Each feature is a sub-issue, closed by the P
 | **Packages** | Container image pushed to `ghcr.io` with `GITHUB_TOKEN`, Buildx GHA cache | #8 · #20 · #21 |
 | **Git LFS** | Binary assets stored in LFS (the banner above) | #10 · #22 |
 | **Markdown** | Alerts, Mermaid, math, GeoJSON map, STL model, footnotes, `<details>`, color chips, permalink snippets | #11 · [showcase](docs/MARKDOWN_SHOWCASE.md) |
+| **Security** | Dependabot (Actions, pip, Docker), CodeQL *extended* default setup, secret scanning + push protection, private vulnerability reporting, dependency review on PRs, weekly SPDX SBOM artifact, a practice draft advisory | #12 |
 
-*More rows are added as each sub-issue closes.*
+Every sub-issue of #1 is closed. The tour is complete.
 
 ## Layout
 
