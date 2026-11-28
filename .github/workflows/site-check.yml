@@ -1,0 +1,19 @@
+name: Site check
+
+on:
+  pull_request:
+    paths: ["site/**"]
+  push:
+    branches: [main]
+    paths: ["site/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    # Reusable workflow shared by every c1t1zen1 Pages repo
+    uses: c1t1zen1/.github/.github/workflows/static-site-check.yml@main
+    with:
+      path: site
