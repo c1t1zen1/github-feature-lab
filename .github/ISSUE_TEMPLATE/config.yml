@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions about a demo
+    url: https://github.com/c1t1zen1/github-feature-lab/blob/main/README.md#feature-map
+    about: Check the feature map first. Every row links to its evidence.

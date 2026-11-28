@@ -1,0 +1,30 @@
+name: Feature demo request
+description: Suggest a GitHub platform feature the lab should demonstrate.
+title: "[Demo]: "
+labels: ["enhancement"]
+projects: []
+body:
+  - type: input
+    id: feature
+    attributes:
+      label: GitHub feature
+      placeholder: e.g. merge queue, environments with required reviewers, Actions OIDC to a cloud
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Actions, Security, Planning, Collaboration, Pages, Packages, Releases, Codespaces, Other]
+    validations:
+      required: true
+  - type: dropdown
+    id: cost
+    attributes:
+      label: Is it free for public repos on a personal account?
+      options: ["Yes", "Needs an organization", "Paid plan only", "Not sure"]
+  - type: textarea
+    id: proof
+    attributes:
+      label: What would prove it works?
+      description: The lab only counts a feature as done when there's a real artifact to link to (a run, PR, release, package or setting).
