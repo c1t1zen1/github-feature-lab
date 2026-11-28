@@ -1,0 +1,25 @@
+name: Summary banner
+description: Writes a titled banner (and optional details) to the job summary.
+inputs:
+  title:
+    description: Banner title
+    required: true
+  details:
+    description: Optional Markdown shown under the title
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        TITLE: ${{ inputs.title }}
+        DETAILS: ${{ inputs.details }}
+      run: |
+        {
+          echo "## $TITLE"
+          echo
+          [ -n "$DETAILS" ] && echo "$DETAILS"
+          echo
+          echo "<sub>runner: ${RUNNER_OS} · ref: ${GITHUB_REF_NAME} · sha: ${GITHUB_SHA::7}</sub>"
+        } >> "$GITHUB_STEP_SUMMARY"
