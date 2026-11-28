@@ -14,7 +14,7 @@ permissions:
 jobs:
   links:
     # Reusable workflow shared by every c1t1zen1 Pages repo
-    uses: c1t1zen1/.github/.github/workflows/static-site-check.yml@main
+    uses: c1t1zen1/.github/.github/workflows/static-site-check.yml@6d3d6185b4ec365ff325c4ac136d4aac541f1a9c # main @ 2026-11-28
     with:
       path: site
       base-path: /github-feature-lab   # Pages project site prefix (used by 404.html)
