@@ -10,7 +10,7 @@ def slugify(text: str, sep: str = "-") -> str:
 
 
 def truncate(text: str, width: int, ellipsis: str = "…") -> str:
-    """Shorten text to at most `width` characters, ending with an elipsis if cut."""
+    """Shorten text to at most `width` characters, ending with an ellipsis if cut."""
     if width < len(ellipsis):
         raise ValueError("width must fit the ellipsis")
     if len(text) <= width:
