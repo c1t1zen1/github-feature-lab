@@ -2,7 +2,7 @@ name: Site check
 
 on:
   pull_request:
-    paths: ["site/**"]
+    paths: ["site/**", ".github/workflows/site-check.yml"]
   push:
     branches: [main]
     paths: ["site/**"]
@@ -17,3 +17,4 @@ jobs:
     uses: c1t1zen1/.github/.github/workflows/static-site-check.yml@main
     with:
       path: site
+      base-path: /github-feature-lab   # Pages project site prefix (used by 404.html)
