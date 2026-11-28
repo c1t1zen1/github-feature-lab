@@ -1,5 +1,5 @@
 # Tiny image that serves the lab site: about 5 MB, no root, no shell needed at runtime.
-FROM busybox:1.37
+FROM busybox:1.38
 LABEL org.opencontainers.image.description="GitHub Feature Lab site served by busybox httpd"
 COPY site/ /www/
 RUN adduser -D -H web
