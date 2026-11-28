@@ -1,0 +1,8 @@
+# Default owner for everything in the lab
+*                       @c1t1zen1
+
+# Automation and security config get an explicit owner line, so a ruleset can
+# require code-owner review for them if the repo ever gets more collaborators.
+/.github/workflows/     @c1t1zen1
+/.github/dependabot.yml @c1t1zen1
+/Dockerfile             @c1t1zen1
