@@ -1,8 +1,10 @@
 name: Container
 
 on:
-  release:
-    types: [published]
+  # Trigger on the tag push, not on `release: published`: the release is created by
+  # release.yml with GITHUB_TOKEN, and events raised by GITHUB_TOKEN never start new workflow runs.
+  push:
+    tags: ["v*"]
   workflow_dispatch:
 
 permissions:
