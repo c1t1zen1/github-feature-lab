@@ -15,6 +15,7 @@ The tour is tracked in epic **#1**. Each feature is a sub-issue, closed by the P
 | **Actions** | Matrix (3 Pythons + Windows), pip caching, job summary, artifact, composite action, aggregator check | #13 · [`ci.yml`](.github/workflows/ci.yml) · [`summary-banner`](.github/actions/summary-banner/action.yml) |
 | **Rulesets** | `main` locked down: PRs only, squash-only, resolved threads, required `ci-ok`, no force push or delete | #3 |
 | **Auto-merge** | PRs merge themselves when required checks pass | #4 |
+| **Code review** | Draft PR → ready for review → suggested change committed from the UI; threads must be resolved | #5 · #15 |
 | **Merge conflicts** | Conflicting edits to the same lines, resolved by merging `main` into the branch | #6 |
 
 *More rows are added as each sub-issue closes.*
