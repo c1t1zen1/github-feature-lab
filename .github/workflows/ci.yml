@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  merge_group:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: test (${{ matrix.os }}, py${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python: ["3.11", "3.12", "3.13"]
+        include:
+          - os: windows-latest
+            python: "3.13"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - run: coverage run -m unittest discover -s tests -v
+      - name: Coverage table
+        shell: bash
+        run: |
+          coverage report --format=markdown > coverage.md
+          cat coverage.md
+      - uses: ./.github/actions/summary-banner
+        with:
+          title: "✅ labkit tests on ${{ matrix.os }} / Python ${{ matrix.python }}"
+          details: ${{ matrix.os == 'ubuntu-latest' && matrix.python == '3.13' && 'Coverage is uploaded as an artifact from this job.' || '' }}
+      - name: Append coverage to summary
+        shell: bash
+        run: cat coverage.md >> "$GITHUB_STEP_SUMMARY"
+      - if: matrix.os == 'ubuntu-latest' && matrix.python == '3.13'
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-report
+          path: coverage.md
+
+  # Single stable check name for the ruleset to require, however the matrix changes.
+  ci-ok:
+    name: ci-ok
+    if: always()
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          [ "${{ needs.test.result }}" = "success" ] || { echo "::error::test matrix result: ${{ needs.test.result }}"; exit 1; }
